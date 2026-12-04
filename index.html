@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171719">
+<title>A little surprise for Art</title>
+<style>
+:root{--ink:#171719;--charcoal:#252529;--silver:#d9d9df;--cream:#f5f0e6;--mint:#b9ead8;--mint-dark:#579d85;--pink:#f8dce8;--pink-dark:#b65d82;--brown:#563a30}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,#35353b,#171719 65%);color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;display:grid;place-items:center;padding:20px;overflow-x:hidden}
+#app{width:min(100%,440px);min-height:680px;position:relative;display:flex;align-items:center;justify-content:center}
+.scene{width:100%;min-height:650px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;animation:appear .65s ease both}
+.scene.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,7vw,36px);line-height:1.15;letter-spacing:-.7px}
+h2{font-size:25px}
+p{line-height:1.6;color:#d6d3d8}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa8b0;margin-bottom:13px}
+.small{font-size:13px;color:#aaa8b0;margin-top:12px}
+button{border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-size:14px;letter-spacing:.2px;cursor:pointer;transition:transform .18s,filter .18s}
+button:active{transform:scale(.96)}
+.primary{background:var(--cream);color:var(--ink);box-shadow:0 7px 0 #aaa39a}
+.darkbtn{background:#34343a;color:white;border:1px solid #55545d}
+.mintbtn{background:var(--mint);color:#19372e;box-shadow:0 6px 0 #6cae98}
+.pinkbtn{background:#fff;color:#a24770;box-shadow:0 6px 0 #d99ab6}
+.art{position:relative;margin:34px auto 30px}
+.envelope{width:270px;height:175px;background:#09090b;border-radius:5px 5px 12px 12px;box-shadow:0 18px 35px #0008;cursor:pointer;position:relative;perspective:700px}
+.envelope:before{content:"";position:absolute;z-index:3;inset:0;background:linear-gradient(140deg,transparent 49.5%,#303036 50%,transparent 50.5%),linear-gradient(220deg,transparent 49.5%,#303036 50%,transparent 50.5%);clip-path:polygon(0 0,50% 63%,100% 0,100% 100%,0 100%);border-radius:5px 5px 12px 12px}
+.flap{position:absolute;z-index:4;top:0;left:0;width:100%;height:100%;background:#242429;clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:top;transition:transform .8s ease}
+.letter-peek{position:absolute;z-index:2;left:28px;right:28px;top:-60px;height:160px;background:var(--cream);border-radius:5px;box-shadow:0 4px 12px #0003}
+.seal{position:absolute;z-index:5;left:50%;top:57%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#c9c9d0;color:#242429;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 8px #0007}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .letter-peek{animation:rise .9s .25s both}
+@keyframes rise{to{transform:translateY(-75px)}}
+.cake{width:250px;height:230px;position:relative;margin:34px auto 28px}
+.cake-top{position:absolute;top:55px;left:20px;width:210px;height:76px;border-radius:50%;background:#b9ead8;border:5px solid #e2fff3;z-index:2}
+.cake-body{position:absolute;top:88px;left:20px;width:210px;height:100px;border-radius:0 0 28px 28px;background:linear-gradient(90deg,#4a3029,#70483a 48%,#432a25);border:5px solid #a9e4d1;border-top:0}
+.cake-body:after{content:"";position:absolute;left:-5px;right:-5px;bottom:-12px;height:28px;border-radius:50%;background:#4a3029;border:4px solid #a9e4d1}
+.drip{position:absolute;z-index:3;top:83px;left:28px;width:194px;height:32px;background:#b9ead8;clip-path:polygon(0 0,100% 0,100% 40%,88% 40%,85% 100%,76% 100%,72% 42%,58% 42%,54% 85%,45% 85%,40% 42%,22% 42%,18% 100%,9% 100%,8% 42%,0 42%)}
+.chip{position:absolute;z-index:4;width:13px;height:9px;border-radius:50%;background:#54372e;top:71px}
+.candles{position:absolute;z-index:5;top:4px;left:0;right:0;display:flex;justify-content:center;gap:28px}
+.candle{width:13px;height:57px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 7px,#b9ead8 7px 14px);position:relative;box-shadow:0 2px 3px #0003}
+.flame{position:absolute;width:17px;height:24px;left:-2px;top:-23px;background:#ffbd59;border-radius:70% 30% 65% 35%;transform:rotate(45deg);box-shadow:0 0 16px #ffb34b;animation:flicker .55s infinite alternate}
+@keyframes flicker{to{transform:rotate(38deg) scale(.88);opacity:.8}}
+.cake-face{position:absolute;z-index:5;top:125px;left:0;right:0;font-size:24px;color:#211b1a}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-15px;width:8px;height:13px;border-radius:3px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+.call-scene{background:linear-gradient(145deg,#f9e5ed,#f4cddd);color:#743c56;border-radius:32px;min-height:610px;width:100%;box-shadow:0 20px 60px #0004}
+.call-scene p{color:#8f536d}
+.phone{width:245px;height:245px;border-radius:50%;background:#fff8;display:grid;place-items:center;margin:35px auto 30px;position:relative}
+.phone:before,.phone:after{content:"";position:absolute;inset:12px;border:1px solid #fff;border-radius:50%;animation:ring 2s infinite}
+.phone:after{animation-delay:1s}
+@keyframes ring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.phone-icon{font-size:88px;z-index:1}
+.call-actions{display:flex;gap:35px;justify-content:center;margin-top:30px}
+.call-actions button{width:70px;height:70px;padding:0;font-size:26px}
+.answer{background:#61bd83;color:white}.decline{background:#e57b91;color:white}
+.gift{width:190px;height:160px;position:relative;margin:42px auto 35px;cursor:pointer;filter:drop-shadow(0 15px 18px #0006);transition:transform .4s}
+.gift:hover{transform:translateY(-5px) rotate(-2deg)}
+.gift-box{position:absolute;bottom:0;width:190px;height:125px;background:#242429;border-radius:9px}
+.gift-lid{position:absolute;top:15px;left:-9px;width:208px;height:40px;background:#303037;border-radius:8px;z-index:2}
+.ribbon-v{position:absolute;left:82px;top:0;width:27px;height:160px;background:#e2e2e8;z-index:3}
+.ribbon-h{position:absolute;left:-9px;top:22px;width:208px;height:25px;background:#e2e2e8;z-index:4}
+.bow{position:absolute;z-index:5;top:-19px;left:72px;width:50px;height:40px;border:12px solid #e2e2e8;border-radius:50% 50% 10% 50%;transform:rotate(22deg)}
+.bow:after{content:"";position:absolute;width:50px;height:40px;border:12px solid #e2e2e8;border-radius:50% 50% 50% 10%;left:13px;top:-8px;transform:rotate(90deg)}
+.letter-card{background:var(--cream);color:#28252a;border-radius:10px;padding:30px 25px;width:100%;max-width:350px;box-shadow:0 18px 35px #0005;text-align:left;position:relative}
+.letter-card:before{content:"";position:absolute;inset:10px;border:1px solid #d8d0c4;border-radius:5px;pointer-events:none}
+.letter-card h2{text-align:center;font-family:Georgia,serif;font-weight:500;margin-bottom:20px;color:#29272b}
+.letter-card p{color:#514b4b;font-family:Georgia,serif;font-size:15px;white-space:pre-wrap}
+.signature{margin-top:24px!important;text-align:right;font-style:italic}
+.footer{font-size:11px;color:#85828b;margin-top:20px}
+@media(max-height:740px){#app{min-height:600px}.scene{min-height:600px}.call-scene{min-height:570px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="scene active" id="s1">
+    <div class="kicker">a little something for you</div>
+    <h1>Hey, Art. <span style="color:#c9c9d0">♡</span></h1>
+    <p style="margin-top:12px">You have a little surprise waiting.</p>
+    <div class="art">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open envelope">
+        <div class="letter-peek"></div><div class="flap"></div><div class="seal">♡</div>
+      </div>
+    </div>
+    <button class="primary" id="openEnvelope">tap to open</button>
+    <div class="small">made just for you</div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="kicker">it's your special day</div>
+    <h1>Make a wish, Art!</h1>
+    <p style="margin-top:10px">A little mint-chocolate sweetness for you.</p>
+    <div class="cake" aria-label="Mint chocolate cake illustration">
+      <div class="candles">
+        <div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div>
+      </div>
+      <div class="cake-top"></div><div class="cake-body"></div><div class="drip"></div>
+      <i class="chip" style="left:65px"></i><i class="chip" style="left:120px;top:91px"></i><i class="chip" style="left:175px;top:75px"></i>
+      <div class="cake-face">•ᴗ•</div>
+    </div>
+    <button class="mintbtn" id="blow">tap to blow the candles ✨</button>
+    <div class="small" id="wishHint">Don't forget to make a wish!</div>
+  </section>
+
+  <section class="scene call-scene" id="s3">
+    <div class="kicker" style="color:#a45b79">incoming call</div>
+    <h1 style="color:#793d59">Chay is calling...</h1>
+    <div class="phone"><div class="phone-icon">☎</div></div>
+    <p>♡  a little voice message for you  ♡</p>
+    <div class="call-actions">
+      <button class="decline" id="decline" aria-label="Decline call">✕</button>
+      <button class="answer" id="answer" aria-label="Answer call">☎</button>
+    </div>
+    <div class="small" style="color:#a45b79">tap the green button to answer</div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="kicker">one more thing...</div>
+    <h1>A little gift for you</h1>
+    <p style="margin-top:10px">I saved something special inside.</p>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open gift">
+      <div class="gift-box"></div><div class="gift-lid"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div>
+    </div>
+    <button class="primary" id="openGift">tap to open 🎁</button>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="kicker">a note from me to you</div>
+    <div class="letter-card">
+      <h2>Dear Art, ♡</h2>
+      <p id="letterText">Put your personal letter here.
+
+You can edit this message directly in the HTML code by replacing this text.
+
+I hope your day is filled with little things that make you happy. You deserve a lovely year ahead.
+
+Happy birthday!</p>
+      <p class="signature">— Chay ♡</p>
+    </div>
+    <div class="footer">made with care, just for you</div>
+  </section>
+</div>
+<div class="confetti" id="confetti"></div>
+<audio id="voiceMessage" src="voice-message.mp3" preload="auto"></audio>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+function showScene(id){scenes.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function celebrate(){
+ const box=document.getElementById('confetti');box.innerHTML='';
+ const colors=['#b9ead8','#e7e3ec','#f8dce8','#d8c6a7','#ffffff'];
+ for(let i=0;i<85;i++){const bit=document.createElement('i');bit.style.left=Math.random()*100+'%';bit.style.background=colors[i%colors.length];bit.style.animationDelay=Math.random()*.8+'s';bit.style.transform=`rotate(${Math.random()*180}deg)`;box.appendChild(bit);}
+ setTimeout(()=>box.innerHTML='',4000);
+}
+function openEnvelope(){const env=document.getElementById('envelope');env.classList.add('open');setTimeout(()=>{showScene('s2');celebrate();},950);}
+document.getElementById('openEnvelope').addEventListener('click',openEnvelope);
+document.getElementById('envelope').addEventListener('click',openEnvelope);
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+let blown=false;
+document.getElementById('blow').addEventListener('click',()=>{
+ if(blown)return;blown=true;
+ document.querySelectorAll('.flame').forEach(f=>{f.style.display='none';});
+ document.getElementById('wishHint').textContent='Wish made? Here comes a surprise...';
+ celebrate();
+ setTimeout(()=>showScene('s3'),1800);
+});
+function playVoice(){
+ const audio=document.getElementById('voiceMessage');
+ audio.play().catch(()=>alert('Add your recording as "voice-message.mp3" in the same GitHub repository as index.html, then tap Answer again.'));
+}
+document.getElementById('answer').addEventListener('click',()=>{playVoice();setTimeout(()=>showScene('s4'),1800);});
+document.getElementById('decline').addEventListener('click',()=>showScene('s4'));
+function openGift(){const gift=document.getElementById('gift');gift.style.transform='scale(1.12) rotate(5deg)';celebrate();setTimeout(()=>showScene('s5'),650);}
+document.getElementById('openGift').addEventListener('click',openGift);
+document.getElementById('gift').addEventListener('click',openGift);
+document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+</script>
+</body>
+</html>
