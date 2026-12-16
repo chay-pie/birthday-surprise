@@ -63,13 +63,11 @@ body{
 }
 
 h1,h2,p{margin:0}
-
 h1{
  font-size:clamp(27px,7vw,36px);
  line-height:1.15;
  letter-spacing:-.7px;
 }
-
 h2{font-size:25px}
 p{line-height:1.6;color:#d6d3d8}
 
@@ -80,7 +78,6 @@ p{line-height:1.6;color:#d6d3d8}
  color:#aaa8b0;
  margin-bottom:13px;
 }
-
 .small{
  font-size:13px;
  color:#aaa8b0;
@@ -97,15 +94,12 @@ button{
  cursor:pointer;
  transition:transform .18s,filter .18s;
 }
-
 button:active{transform:scale(.96)}
-
 .primary{
  background:var(--cream);
  color:var(--ink);
  box-shadow:0 7px 0 #aaa39a;
 }
-
 .mintbtn{
  background:var(--mint);
  color:#19372e;
@@ -123,9 +117,7 @@ button:active{transform:scale(.96)}
  filter:drop-shadow(0 15px 18px #0006);
  transition:transform .4s;
 }
-
 .gift:hover{transform:translateY(-5px) rotate(-2deg)}
-
 .gift-box{
  position:absolute;
  bottom:0;
@@ -136,7 +128,6 @@ button:active{transform:scale(.96)}
  border:2px solid #777780;
  border-radius:5px 5px 12px 12px;
 }
-
 .gift-lid{
  position:absolute;
  top:65px;
@@ -148,7 +139,6 @@ button:active{transform:scale(.96)}
  border-radius:7px;
  z-index:2;
 }
-
 .ribbon-v{
  position:absolute;
  left:92px;
@@ -158,7 +148,6 @@ button:active{transform:scale(.96)}
  background:linear-gradient(90deg,#b9b9c4,#f5f5f8,#b9b9c4);
  z-index:3;
 }
-
 .ribbon-h{
  position:absolute;
  left:0;
@@ -168,7 +157,6 @@ button:active{transform:scale(.96)}
  background:linear-gradient(#f5f5f8,#bdbdc8);
  z-index:4;
 }
-
 .bow{
  position:absolute;
  z-index:6;
@@ -178,7 +166,6 @@ button:active{transform:scale(.96)}
  width:100px;
  height:75px;
 }
-
 .bow:before,.bow:after{
  content:"";
  position:absolute;
@@ -189,19 +176,16 @@ button:active{transform:scale(.96)}
  background:linear-gradient(145deg,#bfc0cb,#f5f5f8);
  box-shadow:inset 0 0 0 2px #ffffff55,0 3px 5px #0003;
 }
-
 .bow:before{
  left:3px;
  border-radius:75% 35% 65% 40%;
  transform:rotate(25deg);
 }
-
 .bow:after{
  right:3px;
  border-radius:35% 75% 40% 65%;
  transform:rotate(-25deg);
 }
-
 .bow-knot{
  position:absolute;
  z-index:8;
@@ -215,7 +199,6 @@ button:active{transform:scale(.96)}
  border:2px solid #eeeeF2;
  box-shadow:0 2px 4px #0004;
 }
-
 .bow-tail{
  position:absolute;
  z-index:5;
@@ -225,7 +208,6 @@ button:active{transform:scale(.96)}
  background:linear-gradient(90deg,#b9b9c4,#f5f5f8,#b9b9c4);
  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
 }
-
 .bow-tail.left{left:30px;transform:rotate(12deg)}
 .bow-tail.right{right:30px;transform:rotate(-12deg)}
 
@@ -237,7 +219,6 @@ button:active{transform:scale(.96)}
  position:relative;
  margin:34px auto 28px;
 }
-
 .cake-top{
  position:absolute;
  top:55px;
@@ -249,7 +230,6 @@ button:active{transform:scale(.96)}
  border:5px solid #e2fff3;
  z-index:2;
 }
-
 .cake-body{
  position:absolute;
  top:88px;
@@ -261,7 +241,6 @@ button:active{transform:scale(.96)}
  border:5px solid #a9e4d1;
  border-top:0;
 }
-
 .cake-body:after{
  content:"";
  position:absolute;
@@ -273,7 +252,6 @@ button:active{transform:scale(.96)}
  background:#4a3029;
  border:4px solid #a9e4d1;
 }
-
 .drip{
  position:absolute;
  z-index:3;
@@ -284,7 +262,6 @@ button:active{transform:scale(.96)}
  background:#b9ead8;
  clip-path:polygon(0 0,100% 0,100% 40%,88% 40%,85% 100%,76% 100%,72% 42%,58% 42%,54% 85%,45% 85%,40% 42%,22% 42%,18% 100%,9% 100%,8% 42%,0 42%);
 }
-
 .chip{
  position:absolute;
  z-index:4;
@@ -294,7 +271,6 @@ button:active{transform:scale(.96)}
  background:#54372e;
  top:71px;
 }
-
 .candles{
  position:absolute;
  z-index:5;
@@ -305,7 +281,6 @@ button:active{transform:scale(.96)}
  justify-content:center;
  gap:28px;
 }
-
 .candle{
  width:13px;
  height:57px;
@@ -314,7 +289,6 @@ button:active{transform:scale(.96)}
  position:relative;
  box-shadow:0 2px 3px #0003;
 }
-
 .flame{
  position:absolute;
  width:17px;
@@ -327,11 +301,9 @@ button:active{transform:scale(.96)}
  box-shadow:0 0 16px #ffb34b;
  animation:flicker .55s infinite alternate;
 }
-
 @keyframes flicker{
  to{transform:rotate(38deg) scale(.88);opacity:.8}
 }
-
 .cake-face{
  position:absolute;
  z-index:5;
@@ -352,9 +324,7 @@ button:active{transform:scale(.96)}
  width:100%;
  box-shadow:0 20px 60px #0004;
 }
-
 .call-scene p{color:#8f536d}
-
 .phone{
  width:245px;
  height:245px;
@@ -365,7 +335,6 @@ button:active{transform:scale(.96)}
  margin:35px auto 30px;
  position:relative;
 }
-
 .phone:before,.phone:after{
  content:"";
  position:absolute;
@@ -374,30 +343,24 @@ button:active{transform:scale(.96)}
  border-radius:50%;
  animation:ring 2s infinite;
 }
-
 .phone:after{animation-delay:1s}
-
 @keyframes ring{
  from{transform:scale(.8);opacity:.9}
  to{transform:scale(1.25);opacity:0}
 }
-
 .phone-icon{font-size:88px;z-index:1}
-
 .call-actions{
  display:flex;
  gap:35px;
  justify-content:center;
  margin-top:30px;
 }
-
 .call-actions button{
  width:70px;
  height:70px;
  padding:0;
  font-size:26px;
 }
-
 .answer{background:#61bd83;color:white}
 .decline{background:#e57b91;color:white}
 
@@ -410,7 +373,6 @@ button:active{transform:scale(.96)}
  display:flex;
  justify-content:center;
 }
-
 .photo-card{
  width:100%;
  background:#f5f0e6;
@@ -420,7 +382,6 @@ button:active{transform:scale(.96)}
  transform:rotate(-2deg);
  animation:photoPop .7s ease both;
 }
-
 .photo-card img{
  width:100%;
  aspect-ratio:1/1;
@@ -428,7 +389,6 @@ button:active{transform:scale(.96)}
  display:block;
  background:#dedee5;
 }
-
 .photo-card span{
  display:block;
  color:#49444a;
@@ -436,7 +396,6 @@ button:active{transform:scale(.96)}
  font-size:13px;
  margin-top:12px;
 }
-
 @keyframes photoPop{
  from{opacity:0;transform:scale(.65) rotate(0)}
  to{opacity:1;transform:rotate(-2deg)}
@@ -456,7 +415,6 @@ button:active{transform:scale(.96)}
  position:relative;
  overflow:hidden;
 }
-
 .music-card:before{
  content:"";
  position:absolute;
@@ -469,14 +427,12 @@ button:active{transform:scale(.96)}
  right:-50px;
  pointer-events:none;
 }
-
 .music-top{
  display:flex;
  align-items:center;
  gap:15px;
  text-align:left;
 }
-
 .music-art{
  flex:0 0 76px;
  width:76px;
@@ -490,7 +446,6 @@ button:active{transform:scale(.96)}
  color:#563a30;
  position:relative;
 }
-
 .music-art:after{
  content:"";
  position:absolute;
@@ -498,25 +453,20 @@ button:active{transform:scale(.96)}
  border:1px solid #ffffff80;
  border-radius:12px;
 }
-
 .music-info{min-width:0;flex:1}
-
 .music-title{
  font-family:Georgia,serif;
  font-size:18px;
  color:var(--cream);
  line-height:1.3;
 }
-
 .music-subtitle{
  font-size:11px;
  color:#aaa8b0;
  margin-top:6px;
  letter-spacing:.5px;
 }
-
 .music-progress-area{margin-top:20px}
-
 .progress-track{
  height:5px;
  width:100%;
@@ -525,7 +475,6 @@ button:active{transform:scale(.96)}
  overflow:hidden;
  cursor:pointer;
 }
-
 .progress-fill{
  width:0%;
  height:100%;
@@ -533,7 +482,6 @@ button:active{transform:scale(.96)}
  background:linear-gradient(90deg,#b9ead8,#f5f0e6);
  transition:width .15s linear;
 }
-
 .music-time{
  display:flex;
  justify-content:space-between;
@@ -542,14 +490,12 @@ button:active{transform:scale(.96)}
  margin-top:7px;
  font-variant-numeric:tabular-nums;
 }
-
 .music-controls{
  display:flex;
  justify-content:center;
  align-items:center;
  margin-top:17px;
 }
-
 .play-button{
  width:58px;
  height:58px;
@@ -563,24 +509,19 @@ button:active{transform:scale(.96)}
  box-shadow:0 5px 0 #6cae98,0 9px 18px #0005,inset 0 1px 2px #fff;
  transition:transform .2s,box-shadow .2s,background .2s;
 }
-
 .play-button:hover{transform:translateY(-2px)}
-
 .play-button.playing{
  background:linear-gradient(145deg,#f8dce8,#edbcd0);
  color:#633b4d;
  box-shadow:0 5px 0 #bb8299,0 9px 18px #0005;
 }
-
 .music-status{
  font-size:11px;
  color:#aaa8b0;
  margin-top:14px;
  letter-spacing:.5px;
 }
-
 .music-status.playing{color:var(--mint)}
-
 .music-status:before{
  content:"";
  display:inline-block;
@@ -591,13 +532,11 @@ button:active{transform:scale(.96)}
  margin-right:7px;
  vertical-align:middle;
 }
-
 .music-status.playing:before{
  background:var(--mint);
  box-shadow:0 0 8px var(--mint);
  animation:statusPulse 1s infinite alternate;
 }
-
 @keyframes statusPulse{
  to{opacity:.4;transform:scale(.75)}
 }
@@ -608,17 +547,14 @@ button:active{transform:scale(.96)}
  position:relative;
  margin:34px auto 30px;
 }
-
 .scene.active .art{
  animation:envelopePop .8s cubic-bezier(.2,.8,.3,1.3) both;
 }
-
 @keyframes envelopePop{
  0%{opacity:0;transform:translateY(65px) scale(.45) rotate(-8deg)}
  65%{opacity:1;transform:translateY(-10px) scale(1.06) rotate(2deg)}
  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
 }
-
 .envelope{
  width:270px;
  height:175px;
@@ -632,7 +568,6 @@ button:active{transform:scale(.96)}
  border-radius:8px 8px 12px 12px;
  box-shadow:0 18px 35px #0008;
 }
-
 .letter-peek{
  position:absolute;
  z-index:1;
@@ -646,7 +581,6 @@ button:active{transform:scale(.96)}
  box-shadow:0 4px 12px #0003;
  transition:transform .85s ease;
 }
-
 .envelope:before{
  content:"";
  position:absolute;
@@ -656,7 +590,6 @@ button:active{transform:scale(.96)}
  background:linear-gradient(145deg,#4a4a53,#29292f);
  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
 }
-
 .envelope:after{
  content:"";
  position:absolute;
@@ -669,7 +602,6 @@ button:active{transform:scale(.96)}
  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
  pointer-events:none;
 }
-
 .flap{
  position:absolute;
  z-index:4;
@@ -685,7 +617,6 @@ button:active{transform:scale(.96)}
  -webkit-backface-visibility:hidden;
  transition:transform .85s cubic-bezier(.2,.7,.2,1);
 }
-
 .seal{
  position:absolute;
  z-index:5;
@@ -704,7 +635,6 @@ button:active{transform:scale(.96)}
  box-shadow:0 3px 8px #0007;
  transition:opacity .3s,transform .4s;
 }
-
 .envelope.open .flap{transform:rotateX(180deg)}
 .envelope.open .letter-peek{transform:translateY(-75px)}
 .envelope.open .seal{
@@ -725,7 +655,6 @@ button:active{transform:scale(.96)}
  text-align:left;
  position:relative;
 }
-
 .letter-card:before{
  content:"";
  position:absolute;
@@ -734,7 +663,6 @@ button:active{transform:scale(.96)}
  border-radius:5px;
  pointer-events:none;
 }
-
 .letter-card h2{
  text-align:center;
  font-family:Georgia,serif;
@@ -742,20 +670,17 @@ button:active{transform:scale(.96)}
  margin-bottom:20px;
  color:#29272b;
 }
-
 .letter-card p{
  color:#514b4b;
  font-family:Georgia,serif;
  font-size:15px;
  white-space:pre-wrap;
 }
-
 .signature{
  margin-top:24px!important;
  text-align:right;
  font-style:italic;
 }
-
 .footer{
  font-size:11px;
  color:#85828b;
@@ -771,7 +696,6 @@ button:active{transform:scale(.96)}
  overflow:hidden;
  z-index:20;
 }
-
 .confetti i{
  position:absolute;
  top:-15px;
@@ -780,7 +704,6 @@ button:active{transform:scale(.96)}
  border-radius:3px;
  animation:fall 2.8s linear forwards;
 }
-
 @keyframes fall{
  to{transform:translateY(110vh) rotate(700deg);opacity:.1}
 }
@@ -1013,7 +936,7 @@ document.getElementById('gift').addEventListener('keydown',e=>{
  }
 });
 
-/* CAKE TO CALL */
+/* CAKE TO CALL - FIXED */
 
 let blown=false;
 
@@ -1025,16 +948,29 @@ document.getElementById('blow').addEventListener('click',()=>{
   f.style.display='none';
  });
 
- document.getElementById('wishHint').textContent='wish made? here comes a surprise...';
+ document.getElementById('wishHint').textContent=
+  'wish made? here comes a surprise...';
 
  celebrate();
 
+ // Start ringtone immediately during the button tap
+ const ringtone=document.getElementById('ringtone');
+
+ ringtone.pause();
+ ringtone.currentTime=0;
+ ringtone.volume=1;
+
+ const ringtonePromise=ringtone.play();
+
+ if(ringtonePromise){
+  ringtonePromise.catch(error=>{
+   console.log('Ringtone playback error:',error);
+  });
+ }
+
+ // Show the incoming call after the short transition
  setTimeout(()=>{
   showScene('s3');
-
-  const ringtone=document.getElementById('ringtone');
-  ringtone.currentTime=0;
-  ringtone.play().catch(()=>{});
  },1800);
 });
 
@@ -1106,10 +1042,7 @@ function updateMusicProgress(){
 music.addEventListener('loadedmetadata',updateMusicProgress);
 music.addEventListener('timeupdate',updateMusicProgress);
 
-/* This is the important fix:
-   The envelope transition no longer depends on music loading successfully. */
-
-playButton.addEventListener('click',async()=>{
+playButton.addEventListener('click',()=>{
  if(envelopeSceneShown){
   if(musicPlaying){
    music.pause();
@@ -1136,10 +1069,8 @@ playButton.addEventListener('click',async()=>{
   return;
  }
 
- /* Lock the transition so it happens only once. */
  envelopeSceneShown=true;
 
- /* Start music and show the envelope independently. */
  music.play().then(()=>{
   musicPlaying=true;
   playButton.textContent='Ⅱ';
@@ -1151,7 +1082,6 @@ playButton.addEventListener('click',async()=>{
   musicStatus.textContent='music file could not be played';
  });
 
- /* Envelope always appears after the play button is tapped. */
  setTimeout(()=>{
   showScene('s6');
   celebrate();
